@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Data Update | SOREAL IT</title>
+  <style>
+    :root {
+      --ink: #202124;
+      --muted: #666b73;
+      --line: #d9dce1;
+      --purple: #3b347f;
+      --purple-dark: #2f286b;
+      --bg: #f5f6f8;
+      --orange: #e58a28;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, "Segoe UI", Tahoma, sans-serif;
+      padding: 32px 16px;
+    }
+    .mail {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #e4e6e9;
+      border-radius: 8px;
+      box-shadow: 0 3px 14px rgba(20, 25, 40, .07);
+      overflow: hidden;
+    }
+    .subject {
+      padding: 22px 26px 17px;
+      font-size: clamp(19px, 2.3vw, 26px);
+      line-height: 1.3;
+      border-bottom: 1px solid #eceef1;
+    }
+    .sender {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 26px;
+    }
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--purple);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      flex: 0 0 auto;
+    }
+    .sender-name { font-size: 18px; margin-bottom: 5px; }
+    .sender-address, .meta { color: var(--muted); font-size: 14px; }
+    .content {
+      padding: 26px;
+      border-top: 1px solid #eceef1;
+    }
+    .arabic {
+      direction: rtl;
+      text-align: right;
+      line-height: 1.9;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+    .english {
+      line-height: 1.65;
+      font-size: 15px;
+      border-top: 1px solid #aaa;
+      padding-top: 16px;
+    }
+    .english p { margin: 5px 0; }
+    .form-wrap {
+      max-width: 560px;
+      margin: 26px auto 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      background: #fff;
+    }
+    .form-wrap h2 {
+      margin: 0 0 7px;
+      color: var(--purple);
+      font-size: 21px;
+    }
+    .form-intro {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #c9cdd4;
+      border-radius: 5px;
+      font-size: 16px;
+      margin-bottom: 18px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(59, 52, 127, .12);
+    }
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 5px;
+      background: var(--purple);
+      color: white;
+      padding: 13px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--purple-dark); }
+    .notice {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 5px;
+      background: #eef7f0;
+      color: #236236;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .deadline {
+      max-width: 560px;
+      margin: 18px auto 0;
+      padding: 18px 20px;
+      border: 1px solid #f0d8bb;
+      border-radius: 8px;
+      background: #fff9f1;
+      text-align: center;
+    }
+    .deadline-title {
+      color: #704515;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+    }
+    .time-unit {
+      min-width: 72px;
+      padding: 10px 8px;
+      background: #fff;
+      border: 1px solid #f0d8bb;
+      border-radius: 6px;
+    }
+    .time-value {
+      display: block;
+      color: var(--purple);
+      font-size: 25px;
+      line-height: 1.2;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+    .deadline-note {
+      color: #765b3d;
+      font-size: 12px;
+      margin: 12px 0 0;
+      line-height: 1.5;
+    }
+    footer {
+      border-top: 1px solid #eceef1;
+      padding: 15px 26px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .subject, .sender, .content { padding-left: 16px; padding-right: 16px; }
+      .form-wrap { padding: 18px; }
+      .avatar { width: 48px; height: 48px; }
+      .time-unit { min-width: 0; flex: 1; }
+      .time-value { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="mail">
+    <div class="subject">
+      Employee Data Update &amp; Information Records Verification Notice
+    </div>
+
+    <section class="content">
+      <div class="arabic">
+        <strong>السادة الزملاء،</strong><br>
+        تحية طيبة،<br>
+        في إطار حرص الشركة على تحديث بيانات الموظفين والحفاظ على سجلاتها من الفقد أو عدم دقة البيانات،
+        يرجى من جميع الموظفين مراجعة واستكمال البيانات المطلوبة من خلال النموذج الموجود بالأسفل.
+        نرجو التأكد من إدخال الاسم والرقم الوظيفي بشكل صحيح لضمان تحديث سجلات الموظفين.
+        <br><strong>يرجى استكمال التحديث خلال 24 ساعة من استلام الرسالة.</strong><br>
+        مع خالص الشكر والتقدير،<br>
+        <strong>قسم تكنولوجيا المعلومات</strong>
+      </div>
+
+      <div class="english">
+        <p><strong>Dear Colleagues,</strong></p>
+        <p>Greetings,</p>
+        <p>As part of the company's ongoing efforts to keep employee records accurate, up to date, and protected against data loss, all employees are kindly requested to review and submit the information requested in the form below.</p>
+        <p>Please ensure that your full name and employee number are entered correctly. Kindly complete this update within 24 hours of receiving this notice.</p>
+        <p>Thank you for your cooperation.</p>
+        <p><strong>(IT) Department</strong></p>
+      </div>
+
+      <form class="form-wrap" id="employeeForm">
+        <h2>Employee Data Update</h2>
+        <p class="form-intro">Please enter your employee details exactly as registered with the company.</p>
+
+        <label for="employeeName">Employee Name</label>
+        <input id="employeeName" name="employeeName" type="text" autocomplete="name"
+               placeholder="Enter your full name" required>
+
+        <label for="employeeId">Employee Number</label>
+        <input id="employeeId" name="employeeId" type="text" inputmode="numeric"
+               autocomplete="off" placeholder="Enter your employee number" required>
+
+        <button type="submit">Submit Information</button>
+        <div class="notice" id="successMessage" role="status">
+          Thank you. Your information has been submitted successfully.
+        </div>
+      </form>
+
+      <section class="deadline" aria-label="24 hour completion countdown">
+        <div class="deadline-title">Time Remaining to Complete the Update</div>
+        <div class="timer">
+          <div class="time-unit"><span class="time-value" id="hours">24</span><span class="time-label">HOURS</span></div>
+          <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-label">MINUTES</span></div>
+          <div class="time-unit"><span class="time-value" id="seconds">00</span><span class="time-label">SECONDS</span></div>
+        </div>
+        <p class="deadline-note" id="deadlineNote">Please complete the form within 24 hours of opening this notice.</p>
+      </section>
+    </section>
+
+    <footer>SO REAL — Information Technology Department</footer>
+  </main>
+
+  <script>
+    // The countdown starts on the first visit in this browser.
+    // For an exact email-received deadline, add ?sent=UNIX_TIMESTAMP_MS to each employee's link.
+    const params = new URLSearchParams(window.location.search);
+    const sentParam = Number(params.get('sent'));
+    const storageKey = 'soreal_employee_update_deadline';
+    let deadline;
+
+    if (Number.isFinite(sentParam) && sentParam > 0) {
+      deadline = sentParam + 24 * 60 * 60 * 1000;
+    } else {
+      const savedDeadline = Number(localStorage.getItem(storageKey));
+      deadline = savedDeadline > Date.now()
+        ? savedDeadline
+        : Date.now() + 24 * 60 * 60 * 1000;
+      localStorage.setItem(storageKey, String(deadline));
+    }
+
+    const pad = value => String(value).padStart(2, '0');
+
+    function updateCountdown() {
+      const remaining = Math.max(0, deadline - Date.now());
+      const totalSeconds = Math.floor(remaining / 1000);
+      document.getElementById('hours').textContent = pad(Math.floor(totalSeconds / 3600));
+      document.getElementById('minutes').textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+      document.getElementById('seconds').textContent = pad(totalSeconds % 60);
+
+      if (remaining <= 0) {
+        document.getElementById('deadlineNote').textContent =
+          'The 24-hour period has ended. Please contact the IT Department for assistance.';
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.getElementById('employeeForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      document.getElementById('successMessage').style.display = 'block';
+      const button = this.querySelector('button');
+      button.textContent = 'Submitted';
+      button.disabled = true;
+    });
+  </script>
+</body>
+</html>
